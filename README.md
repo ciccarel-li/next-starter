@@ -15,11 +15,15 @@ Next.js (App Router) · TypeScript strict · Tailwind CSS v4 · Biome · Vitest 
 
    ```bash
    nvm use
+   npm install -g corepack
    corepack enable
    pnpm install
    pnpm exec playwright install chromium
    pnpm dev
    ```
+
+   Node 25 and later no longer bundle Corepack, hence the `npm install -g corepack`.
+   Corepack then runs the pnpm version pinned in `package.json` (`packageManager`).
 
 ## Scripts
 
