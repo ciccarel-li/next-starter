@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+.vitest/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# env (keep the example)
+.env
+.env.*
+!.env.example
+
+# claude code (personal)
+.claude/settings.local.json
+
+# vercel
+.vercel/
+
+# misc
+.DS_Store
+*.log

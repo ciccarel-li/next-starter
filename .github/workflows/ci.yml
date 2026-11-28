@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify:full
+
+  # E2E against the Vercel preview deploy. Enable once the repo is linked to Vercel:
+  # 1. Add `deployment_status:` under `on:` and `if: github.event_name == 'pull_request'` to `verify`.
+  # 2. Change the concurrency group to `ci-${{ github.event.deployment.sha || github.ref }}`.
+  # 3. Uncomment the job. BASE_URL makes playwright.config.ts skip its local webServer.
+  # If Vercel Deployment Protection is on, also pass a bypass secret.
+  # Results show on the commit, not as a required PR check.
+  #
+  # e2e-preview:
+  #   if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success'
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #       with:
+  #         ref: ${{ github.event.deployment.sha }}
+  #     - uses: pnpm/action-setup@v4
+  #     - uses: actions/setup-node@v4
+  #       with:
+  #         node-version-file: .nvmrc
+  #         cache: pnpm
+  #     - run: pnpm install --frozen-lockfile
+  #     - run: pnpm exec playwright install --with-deps chromium
+  #     - run: pnpm e2e
+  #       env:
+  #         BASE_URL: ${{ github.event.deployment_status.environment_url }}
