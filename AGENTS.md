@@ -18,7 +18,7 @@ This file is the single source of project rules for humans and agents.
 | `pnpm build`       | Production build                              |
 | `pnpm lint`        | `biome check .`                               |
 | `pnpm format`      | `biome check --write .` (format + safe fixes) |
-| `pnpm typecheck`   | `tsc --noEmit`                                |
+| `pnpm typecheck`   | `next typegen && tsc --noEmit`                |
 | `pnpm test`        | Unit tests (Vitest, single run)               |
 | `pnpm e2e`         | Playwright; set `BASE_URL` to test a deploy   |
 | `pnpm verify`      | typecheck + lint + test                       |
