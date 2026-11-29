@@ -34,7 +34,7 @@ Next.js (App Router) · TypeScript strict · Tailwind CSS v4 · Biome · Vitest 
 | `pnpm start`       | Serve the production build                                 |
 | `pnpm lint`        | Biome lint + format check                                  |
 | `pnpm format`      | Biome format and safe fixes                                |
-| `pnpm typecheck`   | TypeScript, no emit                                        |
+| `pnpm typecheck`   | Next route types, then TypeScript, no emit                 |
 | `pnpm test`        | Vitest unit tests                                          |
 | `pnpm e2e`         | Playwright; starts the dev server unless `BASE_URL` is set |
 | `pnpm verify`      | typecheck + lint + test                                    |
